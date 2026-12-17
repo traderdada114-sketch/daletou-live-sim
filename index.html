@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>大乐透开奖模拟 · 电视直播演播厅</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#050b24;color:#eef2ff;font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,select,input{min-height:40px;font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:9px 14px;font-weight:700;background:#1d2f6e;color:#fff}button:hover{filter:brightness(1.18)}button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:linear-gradient(180deg,#ff4655,#c8102e);box-shadow:0 4px 18px rgba(255,40,60,.45);font-size:17px}
+button.gold{background:linear-gradient(180deg,#ffd76a,#e8a812);color:#3a2400}
+button.ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25)}
+select,input[type=number]{background:#0b173f;color:#fff;border:1px solid #35509e;border-radius:9px;padding:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px 40px}
+section{margin-top:26px}h2{font-size:22px;margin:0 0 6px}h2 .en{color:#ffd76a;font-size:13px;letter-spacing:2px;margin-left:8px}
+.sub{color:#a9b8e8;font-size:14px;line-height:1.65;margin:4px 0 14px}
+.card{background:linear-gradient(180deg,#0d1a47,#091233);border:1px solid #24377a;border-radius:16px;padding:16px}
+/* ===== TV studio ===== */
+.studio{position:relative;overflow:hidden;border-radius:0 0 22px 22px;background:radial-gradient(1100px 480px at 50% -80px,#27449e 0,#101f55 45%,#050b24 78%);border-bottom:3px solid #e8a812}
+.spot{position:absolute;top:-40px;width:170px;height:520px;background:linear-gradient(180deg,rgba(255,240,180,.5),rgba(255,240,180,0));clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);transform-origin:top center;pointer-events:none;mix-blend-mode:screen}
+.spot.l{left:6%;animation:sway 7s ease-in-out infinite alternate}.spot.r{right:6%;animation:sway 8s ease-in-out infinite alternate-reverse}
+@keyframes sway{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
+@media(prefers-reduced-motion:reduce){.spot,.ticker-track{animation:none!important}}
+.topbar{position:relative;display:flex;align-items:center;gap:10px;padding:12px 16px;flex-wrap:wrap}
+.live{background:#e60023;color:#fff;font-weight:900;padding:4px 12px;border-radius:6px;letter-spacing:2px;animation:blink 1.6s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.55}}
+.channel{font-weight:800;letter-spacing:1px}.clock{margin-left:auto;font-variant-numeric:tabular-nums;color:#cfe0ff;background:rgba(0,0,0,.35);padding:5px 12px;border-radius:8px}
+.led{position:relative;text-align:center;padding:8px 16px 4px}
+.led h1{margin:0;font-size:clamp(30px,6vw,54px);letter-spacing:4px;background:linear-gradient(180deg,#fff6c9,#ffd76a 55%,#c8860a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 34px rgba(255,200,60,.25)}
+.led p{margin:4px 0;color:#bcd0ff;letter-spacing:3px;font-size:13px}
+.poolbar{position:relative;max-width:760px;margin:10px auto 4px;text-align:center;background:rgba(0,0,0,.38);border:1px solid #e8a812;border-radius:12px;padding:8px 14px}
+.poolbar b{color:#ffd76a;font-size:clamp(19px,4vw,27px);font-variant-numeric:tabular-nums}
+.stage{position:relative;display:grid;grid-template-columns:150px 1fr 1fr;gap:14px;align-items:end;max-width:1180px;margin:0 auto;padding:14px 16px 6px}
+/* host */
+.host{text-align:center}
+.host .head{width:62px;height:62px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe3c2,#f2b98a);position:relative;border:3px solid #ffd76a}
+.host .head:before{content:"";position:absolute;left:6px;right:6px;top:-4px;height:26px;background:#1c1c28;border-radius:30px 30px 8px 8px}
+.host .head:after{content:"◠‿◠";position:absolute;left:0;right:0;top:30px;font-size:15px;color:#5b3520}
+.host .suit{width:104px;height:118px;margin:-4px auto 0;background:linear-gradient(180deg,#8c1020,#5c0a16);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);position:relative}
+.host .suit:before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);border-left:17px solid transparent;border-right:17px solid transparent;border-top:52px solid #fff}
+.host .suit:after{content:"◆";position:absolute;left:50%;top:16px;transform:translateX(-50%);color:#c8102e;font-size:15px}
+.host .mic{font-size:26px;margin-top:-64px;margin-left:74px;position:relative;transform:rotate(-18deg)}
+.host .nameplate{display:inline-block;margin-top:34px;background:linear-gradient(180deg,#ffd76a,#d99a10);color:#3a2400;font-weight:900;padding:3px 14px;border-radius:6px;font-size:13px}
+/* machines */
+.machine{text-align:center}
+.machine .label{font-weight:900;letter-spacing:2px;margin-bottom:6px}.machine .label span{color:#ffd76a}
+.chamber{position:relative;border:3px solid rgba(190,220,255,.75);border-radius:26px;background:radial-gradient(300px 200px at 30% 15%,rgba(255,255,255,.20),rgba(120,170,255,.06) 55%,rgba(0,0,0,.25));box-shadow:inset 0 0 40px rgba(140,190,255,.25),0 10px 30px rgba(0,0,0,.45);overflow:hidden}
+.chamber:after{content:"";position:absolute;left:8%;top:4%;width:34%;height:60%;background:linear-gradient(105deg,rgba(255,255,255,.34),transparent 70%);border-radius:50%;transform:rotate(14deg);pointer-events:none}
+.chamber canvas{display:block;width:100%;height:auto}
+.base{height:26px;margin:0 6%;background:linear-gradient(180deg,#3a4f9e,#16245c);border-radius:0 0 16px 16px;border:1px solid #5b76c9;border-top:0;display:flex;align-items:center;justify-content:center;color:#ffd76a;font-size:12px;letter-spacing:3px}
+.bigball{position:absolute;inset:0;display:none;align-items:center;justify-content:center;pointer-events:none;z-index:5}
+.bigball.show{display:flex}
+.bigball .bb{width:128px;height:128px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:900;color:#fff;box-shadow:0 0 60px rgba(255,215,106,.9),inset -14px -18px 30px rgba(0,0,0,.35),inset 12px 14px 24px rgba(255,255,255,.5);animation:pop .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.2) rotate(-30deg);opacity:0}to{transform:scale(1);opacity:1}}
+.bb.red{background:radial-gradient(circle at 32% 28%,#ff9aa5,#e60023 55%,#8f0016)}
+.bb.blue{background:radial-gradient(circle at 32% 28%,#9fc6ff,#1663d9 55%,#073a86)}
+.tray{position:relative;max-width:860px;margin:12px auto 0;padding:0 16px}
+.tray .slots{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;background:rgba(0,0,0,.4);border:1px solid #35509e;border-radius:14px;padding:12px}
+.slot{width:54px;height:54px;border-radius:50%;border:2px dashed #4a64b8;display:flex;align-items:center;justify-content:center;color:#5f78c4;font-size:12px;background:rgba(255,255,255,.03)}
+.slot.plus{border:0;width:24px;font-size:24px;color:#ffd76a;font-weight:900}
+.ball{width:54px;height:54px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:#fff;box-shadow:inset -6px -8px 14px rgba(0,0,0,.35),inset 5px 6px 10px rgba(255,255,255,.45);animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+.ball.red{background:radial-gradient(circle at 32% 28%,#ff9aa5,#e60023 55%,#8f0016)}
+.ball.blue{background:radial-gradient(circle at 32% 28%,#9fc6ff,#1663d9 55%,#073a86)}
+.ball.sm{width:36px;height:36px;font-size:14px}.ball.hit{outline:3px solid #ffd76a;box-shadow:0 0 16px #ffd76a}
+.subtitle{position:relative;max-width:860px;margin:12px auto 0;padding:0 16px}
+.subtitle div{background:rgba(0,0,0,.72);border-left:5px solid #e60023;border-radius:8px;padding:11px 16px;font-size:16px;line-height:1.6;min-height:50px}
+.subtitle b{color:#ffd76a}
+.controls{position:relative;display:flex;gap:9px;flex-wrap:wrap;justify-content:center;padding:14px 16px 4px;align-items:center}
+.controls label{font-size:13px;color:#bcd0ff;display:flex;align-items:center;gap:5px;min-height:40px}
+.ticker{position:relative;margin-top:12px;background:linear-gradient(90deg,#8f0016,#e60023,#8f0016);overflow:hidden;white-space:nowrap;padding:8px 0;font-weight:700}
+.ticker-track{display:inline-block;animation:tick 36s linear infinite;padding-left:100%}
+@keyframes tick{to{transform:translateX(-100%)}}
+/* wallet / picker */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.wallet{display:flex;gap:18px;flex-wrap:wrap;align-items:center}.wallet .amt{font-size:30px;font-weight:900;color:#ffd76a}.wallet small{color:#a9b8e8;display:block}
+.pickgrid{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.pick{width:46px;height:46px;border-radius:50%;padding:0;background:#13235c;border:2px solid #35509e;color:#dbe6ff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+.pick b{font-size:16px}.pick small{font-size:9px;color:#8fa5dd}
+.pick.sel-r{background:radial-gradient(circle at 32% 28%,#ff9aa5,#e60023 60%,#8f0016);border-color:#ffd76a;color:#fff}.pick.sel-r small{color:#ffe1e5}
+.pick.sel-b{background:radial-gradient(circle at 32% 28%,#9fc6ff,#1663d9 60%,#073a86);border-color:#ffd76a;color:#fff}.pick.sel-b small{color:#d6e8ff}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.ticket{background:#fff8e8;color:#222;border-radius:12px;padding:13px 15px;margin-top:12px;position:relative;overflow:hidden}
+.ticket:before{content:"中国体育彩票 · 超级大乐透（模拟票）";font-weight:900;color:#c8102e;letter-spacing:1px}
+.ticket .meta{color:#666;font-size:12px;margin:3px 0 8px}
+.ticket .balls{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ticket .foot{display:flex;justify-content:space-between;align-items:center;margin-top:9px;font-size:13px;gap:8px;flex-wrap:wrap}
+.barcode{height:30px;margin-top:8px;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 5px,#111 5px 8px,transparent 8px 11px,#111 11px 12px,transparent 12px 16px)}
+.ticket button{background:#eee;color:#c8102e;padding:5px 12px;min-height:36px}
+.result{border:1px solid #e8a812;background:linear-gradient(180deg,#2a1e05,#171002);border-radius:14px;padding:15px;margin-top:14px;display:none}
+.result.show{display:block}.result .win{color:#ffd76a;font-size:20px;font-weight:900}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 7px;border-bottom:1px solid #24377a;text-align:left;vertical-align:middle}th{color:#ffd76a}
+.tablewrap{overflow-x:auto}
+.strat{display:flex;flex-direction:column;gap:8px}.strat h3{margin:0;font-size:17px}.strat p{margin:0;color:#b9c8f2;font-size:13.5px;line-height:1.65}.strat .limit{color:#ffb3ba;font-size:12.5px}
+.bar-row{display:grid;grid-template-columns:34px 1fr 44px;gap:8px;align-items:center;font-size:13px;margin:3px 0}
+.bar-track{background:#13235c;border-radius:6px;height:16px;overflow:hidden}.bar-fill{height:100%;border-radius:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px}
+.stat{background:#0b173f;border:1px solid #24377a;border-radius:12px;padding:12px}.stat b{font-size:20px;color:#ffd76a;display:block}.stat span{color:#a9b8e8;font-size:12.5px;line-height:1.5;display:block;margin-top:3px}
+.warn{background:#2a0d12;border:1px solid #8f2a3a;border-radius:12px;padding:13px 16px;line-height:1.75;font-size:14px}
+footer{color:#8496c9;font-size:12.5px;line-height:1.8;margin-top:34px;border-top:1px solid #24377a;padding-top:16px}
+.histballs{display:flex;gap:4px;flex-wrap:wrap}
+@media(max-width:760px){.stage{grid-template-columns:1fr 1fr}.host{grid-column:1/-1;order:3;display:flex;align-items:center;justify-content:center;gap:14px}.host .suit{display:none}.host .mic{margin:0}.host .nameplate{margin:0}.grid2,.grid3{grid-template-columns:1fr}.slot,.ball{width:44px;height:44px;font-size:17px}.slot{font-size:11px;white-space:nowrap}.pick{width:44px;height:44px}table{font-size:12.5px}th,td{padding:7px 4px}}
+</style>
+</head>
+<body>
+<header class="studio">
+<div class="spot l"></div><div class="spot r"></div>
+<div class="topbar"><span class="live">● LIVE</span><span class="channel">体彩开奖直播间 · 模拟演播厅</span><span class="clock" id="clock">--:--:--</span></div>
+<div class="led"><h1>超级大乐透</h1><p>开 奖 模 拟 · 每周一 / 三 / 六 21:25</p></div>
+<div class="poolbar">本期奖池（26144期真实数据）<br><b>791,701,462 元</b><div style="color:#bcd0ff;font-size:12.5px;margin-top:2px">奖池低于8亿 · 固定奖按低档：三等5000 / 四等300 / 五等150 / 六等15 / 七等5元</div></div>
+
+<div class="stage">
+  <div class="host"><div><div class="head"></div><div class="suit"></div></div><div class="mic">🎤</div><span class="nameplate">主持人 · 小乐</span></div>
+  <div class="machine"><div class="label">前区摇奖机 <span>01–35 · 摇出5个</span></div>
+    <div class="chamber"><canvas id="cvFront" width="360" height="270"></canvas><div class="bigball" id="bigFront"></div></div>
+    <div class="base">FRONT ZONE</div></div>
+  <div class="machine"><div class="label">后区摇奖机 <span>01–12 · 摇出2个</span></div>
+    <div class="chamber"><canvas id="cvBack" width="360" height="270"></canvas><div class="bigball" id="bigBack"></div></div>
+    <div class="base">BACK ZONE</div></div>
+</div>
+
+<div class="tray"><div class="slots" id="tray"></div></div>
+<div class="subtitle"><div id="subtitle">各位观众晚上好，欢迎收看超级大乐透开奖直播（模拟）。<b>先在下方选号投注，或直接点「开始摇奖」纯看开奖。</b>本节目为娱乐模拟，非官方、不售彩。</div></div>
+
+<div class="controls">
+  <button class="primary" id="btnDraw">▶ 开始摇奖</button>
+  <button class="gold" id="btnQuick">机选1注 · 直接开奖</button>
+  <button class="ghost" id="btnSkip" disabled>跳过动画</button>
+  <label>速度 <select id="speed"><option value="0.55">慢速</option><option value="1" selected>正常</option><option value="2.2">快速</option></select></label>
+  <label><input type="checkbox" id="soundOn" checked style="width:20px;height:20px"> 音效</label>
+  <label><input type="checkbox" id="voiceOn" style="width:20px;height:20px"> 语音播报</label>
+</div>
+<div class="controls" style="padding-top:2px">
+  <label>历史回放 <select id="replaySel"></select></label>
+  <button class="ghost" id="btnReplay">回放这一期</button>
+</div>
+<div class="ticker"><div class="ticker-track" id="ticker"></div></div>
+</header>
+
+<main class="wrap">
+<section>
+<h2>我的投注单<span class="en">BETTING</span></h2>
+<p class="sub">虚拟娱乐币，1000起步，余额与战绩保存在本机浏览器（localStorage），朋友各自打开互不影响。每注2元，追加+1元（仅一、二等浮动奖，追加奖金为基本奖金的80%）。</p>
+<div class="card wallet">
+  <div><small>娱乐币余额</small><span class="amt" id="balance">1000</span></div>
+  <div><small>累计投注</small><b id="wagered">0</b></div>
+  <div><small>累计返奖</small><b id="returned">0</b></div>
+  <div><small>开奖局数 / 中奖注数</small><b id="record">0 / 0</b></div>
+  <button class="ghost" id="btnReset" style="margin-left:auto">重置钱包</button>
+</div>
+
+<div class="card" style="margin-top:14px">
+  <b style="color:#ff8b96">前区选5个</b> <span class="sub" id="frontCount"></span>
+  <div class="pickgrid" id="pickFront"></div>
+  <b style="color:#8fc0ff">后区选2个</b> <span class="sub" id="backCount"></span>
+  <div class="pickgrid" id="pickBack"></div>
+  <p class="sub" style="margin:2px 0">球上小字 = 近100期真实开奖中出现的次数。</p>
+  <div class="row">
+    <button id="btnRandom">机选一注</button>
+    <button class="ghost" id="btnClearPick">清空选号</button>
+    <label>倍数 <input type="number" id="multi" value="1" min="1" max="99" style="width:74px"></label>
+    <label style="display:flex;gap:6px;align-items:center;min-height:40px"><input type="checkbox" id="addOn" style="width:20px;height:20px"> 追加投注（+1元/注）</label>
+    <button class="gold" id="btnAdd">加入投注单</button>
+  </div>
+  <div id="ticketList"></div>
+  <div class="row" id="ticketFoot" style="display:none">
+    <b id="ticketTotal"></b>
+    <button class="primary" id="btnDraw2">▶ 用这张投注单开奖</button>
+    <button class="ghost" id="btnCopyTickets">复制投注单文本</button>
+    <span id="copyMsg" style="color:#8fe3a8"></span>
+  </div>
+  <div class="result" id="result"></div>
+  <div id="historyBox"></div>
+</div>
+</section>
+
+<section>
+<h2>投注策略实验室<span class="en">STRATEGY LAB</span></h2>
+<div class="warn"><b>先说实话：</b>每注一等奖概率恒为 <b>1 / 21,425,712</b>，任何选号策略都<b>不改变</b>单注中奖概率，历史频率也不预测未来——摇奖机没有记忆。策略能影响的只有号码结构、万一中奖时与他人分奖的概率，以及娱乐体验。下面每种策略都标注了局限，并可用真实历史回测验证。</div>
+<div class="grid3" id="stratGrid" style="margin-top:14px"></div>
+
+<div class="card" style="margin-top:16px">
+<h3 style="margin-top:0">小复式计算器</h3>
+<p class="sub">复式 = 多选号码自动组合成多注。覆盖面变大，但注数和金额同步变大，单注概率不变。</p>
+<div class="row">
+<label>前区选 <select id="compF"></select> 个</label>
+<label>后区选 <select id="compB"></select> 个</label>
+<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="compAdd" style="width:20px;height:20px"> 追加</label>
+<b id="compOut" style="color:#ffd76a"></b>
+</div>
+<div class="row" id="compQuick"></div>
+</div>
+
+<div class="card" style="margin-top:16px">
+<h3 style="margin-top:0">真实历史回测（防未来函数）</h3>
+<p class="sub">用最近50期真实开奖（26144–26095期）逐期检验5种策略：每一期只用该期<b>之前</b>的50期数据生成5注（每注2元），与当期真实号码判奖。浮动奖按26144期参考值（一等9,192,918元、二等265,473元），固定奖按奖池&lt;8亿低档。</p>
+<button class="gold" id="btnBacktest">一键回测最近50期</button>
+<div id="backtestOut" style="margin-top:12px"></div>
+</div>
+
+<div class="card" style="margin-top:16px">
+<h3 style="margin-top:0">蒙特卡洛模拟1000期</h3>
+<p class="sub">选一种策略，每期生成1注并随机开奖，共1000期，看返奖率的真实波动——多数时候返奖率远低于100%，偶尔一注大奖会把曲线瞬间拉爆，这正是彩票的数学结构。</p>
+<div class="row"><select id="mcStrat"></select><button class="gold" id="btnMC">模拟1000期</button></div>
+<div id="mcOut" style="margin-top:12px"></div>
+</div>
+</section>
+
+<section>
+<h2>真实数据分析<span class="en">DATA</span></h2>
+<p class="sub">数据截至 <b>26144期（2026-12-16）</b>，内嵌最近100期真实开奖（26045–26144期，2026-04-27至2026-12-16），来源为公开开奖数据。最新一期：<b style="color:#ff8b96">11 23 24 26 31</b> + <b style="color:#8fc0ff">06 12</b>，一等奖6注×9,192,918元，二等奖93注×265,473元。</p>
+<div class="row" style="margin:0 0 12px">
+<button data-period="30" class="periodBtn ghost">近30期</button>
+<button data-period="50" class="periodBtn ghost">近50期</button>
+<button data-period="100" class="periodBtn gold">近100期</button>
+</div>
+<div class="stats" id="statGrid"></div>
+<div class="grid2" style="margin-top:14px">
+<div class="card"><h3 style="margin-top:0;color:#ff8b96">前区出现频率</h3><div id="chartFront"></div></div>
+<div class="card"><h3 style="margin-top:0;color:#8fc0ff">后区出现频率</h3><div id="chartBack"></div>
+<h3 style="color:#ffd76a">当前遗漏最久（距上次开出期数）</h3><div id="omitBox" class="sub"></div></div>
+</div>
+</section>
+
+<section>
+<h2>奖级与概率<span class="en">PRIZES</span></h2>
+<p class="sub">2026年第26014期起新规则共7个奖级。固定奖为奖池&lt;8亿档（当前档位）；奖池≥8亿时三至七等分别为6666/380/200/18/7元。一、二等为浮动奖，模拟参考26144期实际单注奖金，实际以当期公布为准。</p>
+<div class="card tablewrap"><table id="prizeTable"></table></div>
+</section>
+
+<section>
+<h2>历史开奖（100期真实）<span class="en">HISTORY</span></h2>
+<div class="row" style="margin:0 0 10px"><input id="histSearch" placeholder="搜索期号，如 26144" style="min-height:42px;border-radius:9px;border:1px solid #35509e;background:#0b173f;color:#fff;padding:8px 12px;width:220px"><span class="sub" id="histCount"></span></div>
+<div class="card tablewrap"><table><thead><tr><th>期号</th><th>日期</th><th>开奖号码</th><th>和值</th><th></th></tr></thead><tbody id="histBody"></tbody></table></div>
+</section>
+
+<footer>
+<b>理性购彩提示：</b>彩票是娱乐消费，不是投资。每注一等奖概率1/21,425,712，长期期望返奖率低于投入；请量力而行，未满18周岁禁止购彩。本页为非官方娱乐模拟，不售彩、不兑奖，虚拟娱乐币无任何现金价值；历史数据截至26144期（2026-12-16），后续开奖请以中国体育彩票官方公布为准。把链接发给朋友即可一起玩，各自的钱包保存在各自浏览器里。
+</footer>
+</main>
+
+<script>
+"use strict";
+/* ===== 真实数据：最近100期（26144→26045）期号 日期 前区+后区 ===== */
+var RAW="26144 2026-12-16 11 23 24 26 31+06 12;26143 2026-12-14 01 04 21 25 28+06 10;26142 2026-12-12 13 23 28 31 35+03 09;26141 2026-12-09 01 02 06 18 34+08 11;26140 2026-12-07 02 04 12 18 27+05 12;26139 2026-12-05 03 13 17 29 32+04 05;26138 2026-12-02 05 06 08 17 19+06 08;26137 2026-11-30 01 06 10 17 26+02 05;26136 2026-11-28 01 12 24 28 32+01 08;26135 2026-11-25 01 08 20 24 33+03 04;26134 2026-11-23 04 15 17 24 31+06 09;26133 2026-11-21 10 11 25 30 32+09 10;26132 2026-11-18 02 09 16 26 35+06 11;26131 2026-11-16 02 11 18 19 29+04 07;26130 2026-11-14 01 07 11 27 29+02 06;26129 2026-11-11 02 12 14 17 33+07 08;26128 2026-11-09 03 13 20 25 34+09 12;26127 2026-11-07 05 06 17 18 27+03 12;26126 2026-11-04 05 11 17 25 34+04 06;26125 2026-11-02 12 13 23 25 29+07 10;26124 2026-10-31 12 14 18 22 27+01 09;26123 2026-10-28 13 18 19 20 28+09 11;26122 2026-10-26 02 14 21 22 24+02 12;26121 2026-10-24 06 08 19 24 25+01 08;26120 2026-10-21 01 06 10 15 32+03 04;26119 2026-10-19 03 06 20 24 32+04 07;26118 2026-10-17 02 09 21 26 32+06 12;26117 2026-10-14 04 13 19 29 31+02 12;26116 2026-10-12 09 18 22 25 35+01 10;26115 2026-10-10 12 20 32 33 35+06 07;26114 2026-10-07 08 12 15 29 30+09 12;26113 2026-10-05 02 04 06 10 11+01 10;26112 2026-09-30 01 03 05 10 22+03 09;26111 2026-09-28 10 11 17 26 29+01 03;26110 2026-09-26 03 24 25 26 35+07 09;26109 2026-09-23 12 14 16 27 34+04 08;26108 2026-09-21 01 05 07 21 35+01 04;26107 2026-09-19 02 05 07 14 22+04 10;26106 2026-09-16 14 17 21 25 28+04 06;26105 2026-09-14 10 14 30 33 34+09 12;26104 2026-09-12 01 06 14 15 26+08 09;26103 2026-09-09 03 16 17 32 35+02 12;26102 2026-09-07 01 03 07 27 28+06 07;26101 2026-09-05 09 11 18 26 33+09 11;26100 2026-09-02 02 06 11 15 31+07 08;26099 2026-08-31 02 17 20 29 33+08 09;26098 2026-08-29 07 09 18 19 21+02 09;26097 2026-08-26 03 10 12 20 25+01 09;26096 2026-08-24 08 09 10 11 25+04 12;26095 2026-08-22 04 06 08 10 14+04 05;26094 2026-08-19 05 14 15 17 33+01 07;26093 2026-08-17 08 10 22 26 29+03 10;26092 2026-08-15 12 16 19 29 33+07 09;26091 2026-08-12 03 04 07 12 32+01 02;26090 2026-08-10 09 14 17 19 24+02 09;26089 2026-08-08 03 07 12 14 26+05 11;26088 2026-08-05 03 09 11 24 27+05 11;26087 2026-08-03 05 10 16 24 27+04 10;26086 2026-08-01 10 11 18 22 35+06 12;26085 2026-07-29 03 04 14 28 31+05 07;26084 2026-07-27 13 25 30 32 33+04 05;26083 2026-07-25 14 15 16 23 26+07 09;26082 2026-07-22 16 26 27 28 34+02 06;26081 2026-07-20 08 16 18 24 34+09 12;26080 2026-07-18 05 10 15 21 23+07 08;26079 2026-07-15 06 08 23 26 27+05 12;26078 2026-07-13 02 13 20 25 32+08 11;26077 2026-07-11 04 14 19 24 27+06 07;26076 2026-07-08 15 20 27 28 35+02 11;26075 2026-07-06 01 06 16 18 26+04 10;26074 2026-07-04 01 04 10 23 25+01 12;26073 2026-07-01 04 10 22 23 33+02 12;26072 2026-06-29 01 13 26 29 30+09 11;26071 2026-06-27 05 13 22 26 32+02 03;26070 2026-06-24 04 05 15 21 32+02 11;26069 2026-06-22 12 19 21 24 29+03 10;26068 2026-06-20 03 11 12 21 22+06 10;26067 2026-06-17 06 16 18 19 28+07 11;26066 2026-06-15 10 13 19 21 30+04 05;26065 2026-06-13 04 11 12 13 25+04 08;26064 2026-06-10 03 13 15 17 21+02 07;26063 2026-06-08 03 15 20 29 31+01 12;26062 2026-06-06 07 15 20 24 29+04 10;26061 2026-06-03 10 12 26 31 35+02 12;26060 2026-06-01 22 28 30 31 34+01 05;26059 2026-05-30 06 13 17 19 26+07 08;26058 2026-05-27 07 12 13 18 34+01 05;26057 2026-05-25 23 25 26 27 34+04 10;26056 2026-05-23 06 07 18 21 30+01 05;26055 2026-05-20 09 10 20 33 35+04 11;26054 2026-05-18 02 06 14 22 24+08 11;26053 2026-05-16 02 09 14 20 31+05 09;26052 2026-05-13 02 03 20 28 33+02 12;26051 2026-05-11 13 18 28 32 33+02 11;26050 2026-05-09 06 10 14 23 33+08 10;26049 2026-05-06 01 06 14 15 17+02 03;26048 2026-05-04 11 17 20 23 35+01 10;26047 2026-05-02 09 20 21 23 28+06 11;26046 2026-04-29 01 13 18 27 33+04 07;26045 2026-04-27 01 15 21 26 33+04 07";
+var DRAWS=RAW.split(";").map(function(s){var p=s.split(" ");var fb=p.slice(2).join(" ").split("+");return{issue:p[0],date:p[1],front:fb[0].trim().split(/\s+/).map(Number),back:fb[1].trim().split(/\s+/).map(Number)};});
+var PRIZES=[9192918,265473,5000,300,150,15,5];
+var LEVEL_NAMES=["一等奖","二等奖","三等奖","四等奖","五等奖","六等奖","七等奖"];
+function pad(n){return(n<10?"0":"")+n;}
+function fmt(n){return Math.round(n).toLocaleString("zh-CN");}
+function $(id){return document.getElementById(id);}
+function levelOf(f,b){
+ if(f===5&&b===2)return 1; if(f===5&&b===1)return 2;
+ if((f===5&&b===0)||(f===4&&b===2))return 3;
+ if(f===4&&b===1)return 4;
+ if((f===4&&b===0)||(f===3&&b===2))return 5;
+ if((f===3&&b===1)||(f===2&&b===2))return 6;
+ if((f===3&&b===0)||(f===2&&b===1)||(f===1&&b===2)||(f===0&&b===2))return 7;
+ return 0;}
+function prizeOf(ticket,win){
+ var f=ticket.front.filter(function(n){return win.front.indexOf(n)>=0;}).length;
+ var b=ticket.back.filter(function(n){return win.back.indexOf(n)>=0;}).length;
+ var lv=levelOf(f,b); if(!lv)return{f:f,b:b,level:0,amount:0};
+ var amt=PRIZES[lv-1]; if(ticket.addOn&&lv<=2)amt*=1.8;
+ return{f:f,b:b,level:lv,amount:amt*(ticket.multi||1)};}
+function comb(n,k){if(k<0||k>n)return 0;var r=1;for(var i=0;i<k;i++)r=r*(n-i)/(i+1);return Math.round(r);}
+function shuffle(a,rng){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor((rng?rng():Math.random())*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function sample(pool,k,rng){return shuffle(pool,rng).slice(0,k).sort(function(x,y){return x-y;});}
+function range(n){var a=[];for(var i=1;i<=n;i++)a.push(i);return a;}
+function weightedSample(weights,k,rng){ /* weights: {num:w} */
+ var pool=Object.keys(weights).map(Number),out=[];
+ while(out.length<k&&pool.length){var tot=0;pool.forEach(function(n){tot+=weights[n];});
+  var r=(rng?rng():Math.random())*tot,acc=0,pick=pool[pool.length-1];
+  for(var i=0;i<pool.length;i++){acc+=weights[pool[i]];if(r<=acc){pick=pool[i];break;}}
+  out.push(pick);pool=pool.filter(function(n){return n!==pick;});}
+ return out.sort(function(x,y){return x-y;});}
+function statsOf(draws){
+ var ff={},bf={},fo={},bo={};
+ range(35).forEach(function(n){ff[n]=0;fo[n]=draws.length;});
+ range(12).forEach(function(n){bf[n]=0;bo[n]=draws.length;});
+ draws.forEach(function(d,i){d.front.forEach(function(n){ff[n]++;if(fo[n]===draws.length)fo[n]=i;});
+  d.back.forEach(function(n){bf[n]++;if(bo[n]===draws.length)bo[n]=i;});});
+ return{ff:ff,bf:bf,fo:fo,bo:bo};}
+var ALL_STATS=statsOf(DRAWS);
+</script>
+<script>
+"use strict";
+/* ===== 钱包 / 状态 ===== */
+var wallet={balance:1000,wagered:0,returned:0,games:0,winTickets:0,history:[]};
+try{var saved=localStorage.getItem("dlt-sim-v1");if(saved)wallet=Object.assign(wallet,JSON.parse(saved));}catch(e){}
+function saveWallet(){try{localStorage.setItem("dlt-sim-v1",JSON.stringify(wallet));}catch(e){}}
+var tickets=[],selF=new Set(),selB=new Set(),drawing=false,drawToken=0,skipFlag=false,serial=1000;
+function renderWallet(){$("balance").textContent=fmt(wallet.balance);$("wagered").textContent=fmt(wallet.wagered);
+$("returned").textContent=fmt(wallet.returned);$("record").textContent=wallet.games+" / "+wallet.winTickets;
+var h=$("historyBox");
+if(wallet.history.length){h.innerHTML="<h3>历史战绩（最近10局）</h3>"+wallet.history.slice(0,10).map(function(r){
+return "<div class='sub' style='border-bottom:1px solid #24377a;padding:6px 0'>"+r.time+" · 开奖 <b style='color:#ff8b96'>"+r.win+"</b> · 投注"+fmt(r.cost)+"币 · 返奖<b style='color:#ffd76a'>"+fmt(r.prize)+"</b>币"+(r.best?" · 最高"+LEVEL_NAMES[r.best-1]:"")+"</div>";}).join("");}
+else h.innerHTML="";}
+$("btnReset").onclick=function(){if(drawing)return;wallet={balance:1000,wagered:0,returned:0,games:0,winTickets:0,history:[]};tickets=[];saveWallet();renderWallet();renderTickets();};
+
+/* ===== 时钟与滚动字幕 ===== */
+setInterval(function(){var d=new Date();$("clock").textContent=d.toLocaleDateString("zh-CN")+" "+pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds());},500);
+$("ticker").textContent="26144期（2026-12-16）11 23 24 26 31 + 06 12　一等奖6注 单注9,192,918元　二等奖93注 单注265,473元　奖池791,701,462元　量力而行 未成年人禁止购彩　本节目为娱乐模拟 非官方不售彩　超级大乐透每周一、三、六开奖　";
+
+/* ===== 选号器 ===== */
+function buildPicker(el,max,stats,sel,cls){
+el.innerHTML="";
+range(max).forEach(function(n){var b=document.createElement("button");b.className="pick";
+b.innerHTML="<b>"+pad(n)+"</b><small>"+stats[n]+"次</small>";b.setAttribute("aria-label","号码"+n);
+b.onclick=function(){if(sel.has(n))sel.delete(n);else{if(sel.size>=(max===35?5:2)){say("已经选满啦，先取消一个再换。");return;}sel.add(n);}refreshPicker();};
+b.dataset.num=n;el.appendChild(b);});}
+function refreshPicker(){
+Array.prototype.forEach.call($("pickFront").children,function(b){b.classList.toggle("sel-r",selF.has(+b.dataset.num));});
+Array.prototype.forEach.call($("pickBack").children,function(b){b.classList.toggle("sel-b",selB.has(+b.dataset.num));});
+$("frontCount").textContent="已选 "+selF.size+" / 5";$("backCount").textContent="已选 "+selB.size+" / 2";}
+buildPicker($("pickFront"),35,ALL_STATS.ff,selF);buildPicker($("pickBack"),12,ALL_STATS.bf,selB);refreshPicker();
+$("btnRandom").onclick=function(){selF=new Set(sample(range(35),5));selB=new Set(sample(range(12),2));refreshPicker();};
+$("btnClearPick").onclick=function(){selF.clear();selB.clear();refreshPicker();};
+
+function ticketCost(t){return (t.addOn?3:2)*(t.multi||1);}
+function addTicket(front,back,addOn,multi,source){
+var t={front:front.slice().sort(function(a,b){return a-b;}),back:back.slice().sort(function(a,b){return a-b;}),
+addOn:!!addOn,multi:multi||1,source:source||"自选",serial:"DLT"+(++serial)+Math.floor(1000+Math.random()*9000)};
+var cost=ticketCost(t);
+if(cost>wallet.balance){say("娱乐币余额不足（需"+cost+"币，余额"+fmt(wallet.balance)+"）。删掉几注或重置钱包再来。");return false;}
+wallet.balance-=cost;wallet.wagered+=cost;tickets.push(t);saveWallet();renderWallet();renderTickets();return true;}
+$("btnAdd").onclick=function(){
+if(selF.size!==5||selB.size!==2){say("请先选满前区5个、后区2个号码，再加入投注单。");return;}
+if(addTicket(Array.from(selF),Array.from(selB),$("addOn").checked,Math.max(1,Math.min(99,+$("multi").value||1)),"自选"))say("投注单已加入。点「开始摇奖」，祝好运！");};
+function ballsHTML(front,back,win){
+function one(n,cls){var hit=win&&(cls==="red"?win.front:win.back).indexOf(n)>=0;
+return "<span class='ball sm "+cls+(hit?" hit":"")+"'>"+pad(n)+"</span>";}
+return front.map(function(n){return one(n,"red");}).join("")+"<b style='color:#c8102e'>+</b>"+back.map(function(n){return one(n,"blue");}).join("");}
+function renderTickets(){
+var box=$("ticketList");
+box.innerHTML=tickets.map(function(t,i){
+return "<div class='ticket'><div class='meta'>模拟期号 26145期 · "+t.source+" · "+(t.addOn?"追加投注":"基本投注")+" · "+t.multi+"倍 · 流水号 "+t.serial+"</div>"+
+"<div class='balls'>"+ballsHTML(t.front,t.back)+"</div><div class='barcode'></div>"+
+"<div class='foot'><span>金额 <b>"+ticketCost(t)+"</b> 娱乐币</span><button data-del='"+i+"'>删除并退款</button></div></div>";}).join("");
+Array.prototype.forEach.call(box.querySelectorAll("[data-del]"),function(b){b.onclick=function(){
+var t=tickets.splice(+b.dataset.del,1)[0];wallet.balance+=ticketCost(t);wallet.wagered-=ticketCost(t);
+saveWallet();renderWallet();renderTickets();};});
+var total=tickets.reduce(function(s,t){return s+ticketCost(t);},0);
+$("ticketFoot").style.display=tickets.length?"flex":"none";
+$("ticketTotal").textContent="共 "+tickets.length+" 注 · 合计 "+total+" 娱乐币（已从余额扣除）";}
+$("btnCopyTickets").onclick=function(){
+var txt="我的大乐透模拟投注单（26145期）\n"+tickets.map(function(t,i){return (i+1)+". "+t.front.map(pad).join(" ")+" + "+t.back.map(pad).join(" ")+(t.addOn?"（追加）":"")+" ×"+t.multi+"倍 "+ticketCost(t)+"币";}).join("\n")+"\n娱乐模拟，非官方不售彩。";
+function done(){$("copyMsg").textContent="已复制，发给朋友看看吧";setTimeout(function(){$("copyMsg").textContent="";},2500);}
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,function(){fallback();});
+else fallback();
+function fallback(){var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){$("copyMsg").textContent="复制失败，请长按投注单截图分享";}ta.remove();}};
+
+/* ===== 音效与语音 ===== */
+var AC=null;
+function beep(freq,dur,type,vol,when){if(!$("soundOn").checked)return;
+try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
+var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+(when||0);
+o.type=type||"sine";o.frequency.value=freq;g.gain.setValueAtTime(vol||.12,t);
+g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur);}catch(e){}}
+function drum(){beep(90,.25,"triangle",.25);beep(65,.3,"sine",.3,.02);}
+function popSnd(){beep(620,.12,"sine",.16);beep(930,.18,"sine",.12,.06);}
+function fanfare(){[523,659,784,1047,1319].forEach(function(f,i){beep(f,.4,"triangle",.16,i*.13);});}
+function speak(text){if(!$("voiceOn").checked||!window.speechSynthesis)return;
+try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang="zh-CN";u.rate=1.05;speechSynthesis.speak(u);}catch(e){}}
+function say(html){$("subtitle").innerHTML=html;}
+
+/* ===== 摇奖机物理 ===== */
+function Machine(canvasId,count,color,radius){
+this.cv=$(canvasId);this.ctx=this.cv.getContext("2d");this.W=this.cv.width;this.H=this.cv.height;
+this.color=color;this.stirring=false;this.balls=[];
+for(var i=1;i<=count;i++)this.balls.push({n:i,r:radius,x:radius+Math.random()*(this.W-2*radius),
+y:radius+Math.random()*(this.H-2*radius),vx:(Math.random()-.5)*3,vy:(Math.random()-.5)*3,gone:false});}
+Machine.prototype.reset=function(){this.balls.forEach(function(b){b.gone=false;});};
+Machine.prototype.hide=function(n){this.balls.forEach(function(b){if(b.n===n)b.gone=true;});};
+Machine.prototype.step=function(){
+var ctx=this.ctx;ctx.clearRect(0,0,this.W,this.H);
+var stir=this.stirring;
+this.balls.forEach(function(b){if(b.gone)return;
+if(stir){b.vx+=(Math.random()-.5)*2.6;b.vy+=(Math.random()-.5)*2.6-0.35;}
+else b.vy+=0.14;
+b.vx*=0.992;b.vy*=0.992;
+var sp=Math.hypot(b.vx,b.vy),max=stir?11:7;
+if(sp>max){b.vx*=max/sp;b.vy*=max/sp;}
+b.x+=b.vx;b.y+=b.vy;
+if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx)*.88;} if(b.x>this.W-b.r){b.x=this.W-b.r;b.vx=-Math.abs(b.vx)*.88;}
+if(b.y<b.r){b.y=b.r;b.vy=Math.abs(b.vy)*.88;} if(b.y>this.H-b.r){b.y=this.H-b.r;b.vy=-Math.abs(b.vy)*.88;}
+}.bind(this));
+/* 球间简单碰撞 */
+var bs=this.balls;
+for(var i=0;i<bs.length;i++){if(bs[i].gone)continue;
+for(var j=i+1;j<bs.length;j++){if(bs[j].gone)continue;
+var dx=bs[j].x-bs[i].x,dy=bs[j].y-bs[i].y,d2=dx*dx+dy*dy,min=bs[i].r+bs[j].r;
+if(d2>0&&d2<min*min){var d=Math.sqrt(d2),push=(min-d)/2,nx=dx/d,ny=dy/d;
+bs[i].x-=nx*push;bs[i].y-=ny*push;bs[j].x+=nx*push;bs[j].y+=ny*push;
+var tvx=bs[i].vx;bs[i].vx=bs[j].vx*.92;bs[j].vx=tvx*.92;
+var tvy=bs[i].vy;bs[i].vy=bs[j].vy*.92;bs[j].vy=tvy*.92;}}}
+bs.forEach(function(b){if(b.gone)return;
+var g=ctx.createRadialGradient(b.x-b.r*.35,b.y-b.r*.4,b.r*.15,b.x,b.y,b.r);
+if(this.color==="red"){g.addColorStop(0,"#ffb3bc");g.addColorStop(.45,"#e60023");g.addColorStop(1,"#7d0013");}
+else{g.addColorStop(0,"#bcd9ff");g.addColorStop(.45,"#1663d9");g.addColorStop(1,"#06306e");}
+ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,7);ctx.fillStyle=g;ctx.fill();
+ctx.fillStyle="#fff";ctx.font="900 "+(b.r*.92)+"px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+ctx.fillText(pad(b.n),b.x,b.y+1);}.bind(this));};
+var mFront=new Machine("cvFront",35,"red",17),mBack=new Machine("cvBack",12,"blue",21);
+(function loop(){mFront.step();mBack.step();requestAnimationFrame(loop);})();
+
+/* ===== 开奖流程 ===== */
+function resetTray(){$("tray").innerHTML=
+"<span class='slot'>前区1</span><span class='slot'>前区2</span><span class='slot'>前区3</span><span class='slot'>前区4</span><span class='slot'>前区5</span><span class='slot plus'>+</span><span class='slot'>后区1</span><span class='slot'>后区2</span>";}
+resetTray();
+function sleep(ms){return new Promise(function(r){setTimeout(r,skipFlag?Math.min(ms,30):ms/(+$("speed").value));});}
+function setDrawUI(on){drawing=on;["btnDraw","btnQuick","btnReplay","btnDraw2"].forEach(function(id){$(id).disabled=on;});
+$("btnSkip").disabled=!on;}
+$("btnSkip").onclick=function(){skipFlag=true;};
+async function revealBall(machine,bigId,num,cls,slotIdx,label){
+machine.stirring=true;await sleep(1050);machine.stirring=false;
+machine.hide(num);popSnd();
+var big=$(bigId);big.innerHTML="<div class='bb "+cls+"'>"+pad(num)+"</div>";big.classList.add("show");
+say(label+"号码是 <b>"+pad(num)+"</b> ！");speak(label+"号码是"+num+"号");
+await sleep(1150);big.classList.remove("show");big.innerHTML="";
+var slots=$("tray").children;var idx=slotIdx<5?slotIdx:slotIdx+1;
+slots[idx].outerHTML="<span class='ball "+cls+"'>"+pad(num)+"</span>";}
+async function runDraw(win,revealOrder,isReplay,label){
+if(drawing)return;var token=++drawToken;skipFlag=false;setDrawUI(true);
+mFront.reset();mBack.reset();resetTray();$("result").className="result";
+window.scrollTo({top:0,behavior:"smooth"});
+say("欢迎收看超级大乐透开奖直播。"+(isReplay?"现在为您回放 <b>"+label+"</b> 的真实开奖号码。":"本期投注已经截止，公证人员已封存销售数据。")+"摇奖即将开始——");
+speak("超级大乐透开奖即将开始");await sleep(1500);if(token!==drawToken)return;
+for(var c=3;c>=1;c--){drum();say("倒计时 <b>"+c+"</b> ……");await sleep(750);if(token!==drawToken)return;}
+say("开始摇奖！前区35个号码充分搅拌中……");mFront.stirring=true;mBack.stirring=true;await sleep(1600);
+mBack.stirring=false;if(token!==drawToken)return;
+for(var i=0;i<5;i++){await revealBall(mFront,"bigFront",revealOrder.front[i],"red",i,"前区第"+(i+1)+"个");if(token!==drawToken)return;}
+say("前区5个号码全部开出。接下来摇出后区2个号码——");mBack.stirring=true;await sleep(1300);mBack.stirring=false;
+for(var j=0;j<2;j++){await revealBall(mBack,"bigBack",revealOrder.back[j],"blue",5+j,"后区第"+(j+1)+"个");if(token!==drawToken)return;}
+/* 排序展示 */
+$("tray").innerHTML=win.front.map(function(n){return "<span class='ball red'>"+pad(n)+"</span>";}).join("")+
+"<span class='slot plus'>+</span>"+win.back.map(function(n){return "<span class='ball blue'>"+pad(n)+"</span>";}).join("");
+fanfare();
+say("本期开奖号码（排序后）：<b>"+win.front.map(pad).join(" ")+" + "+win.back.map(pad).join(" ")+"</b>。开奖结果以官方公布为准，感谢收看，我们下期再见！");
+speak("本期开奖号码，前区"+win.front.join("、")+"，后区"+win.back.join("、")+"。感谢收看");
+setDrawUI(false);
+if(!isReplay)settle(win);}
+function settle(win){
+if(!tickets.length){say($("subtitle").innerHTML+"<br>本局未投注，纯看开奖。选好号码加入投注单，下一局试试手气。");return;}
+var cost=tickets.reduce(function(s,t){return s+ticketCost(t);},0),total=0,best=0,winCount=0;
+var rows=tickets.map(function(t){var r=prizeOf(t,win);total+=r.amount;
+if(r.level){winCount++;if(!best||r.level<best)best=r.level;}
+return "<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:1px solid #4a3a10;padding:8px 0'>"+
+ballsHTML(t.front,t.back,win)+"<span>命中前区"+r.f+"·后区"+r.b+"</span>"+
+(r.level?"<b style='color:#ffd76a'>"+LEVEL_NAMES[r.level-1]+" +"+fmt(r.amount)+"币</b>":"<span style='color:#c9b98a'>未中奖</span>")+"</div>";}).join("");
+wallet.balance+=total;wallet.returned+=total;wallet.games++;wallet.winTickets+=winCount;
+wallet.history.unshift({time:new Date().toLocaleString("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}),
+win:win.front.map(pad).join(" ")+"+"+win.back.map(pad).join(" "),cost:cost,prize:total,best:best});
+wallet.history=wallet.history.slice(0,30);tickets=[];
+saveWallet();renderWallet();renderTickets();
+var box=$("result");box.className="result show";
+box.innerHTML="<div class='win'>"+(total>0?"🎉 中奖啦！返奖 "+fmt(total)+" 娱乐币":"本局未中奖，投入 "+fmt(cost)+" 娱乐币")+"</div>"+
+"<div class='sub'>净"+(total-cost>=0?"盈":"亏")+" "+fmt(Math.abs(total-cost))+" 币 · 金色描边为命中号码"+(best&&best<=2?" · 浮动奖按26144期参考值计算":"")+"</div>"+rows;
+if(total>0)fanfare();}
+$("btnDraw").onclick=$("btnDraw2").onclick=function(){
+var win={front:sample(range(35),5),back:sample(range(12),2)};
+runDraw(win,{front:shuffle(win.front),back:shuffle(win.back)},false);};
+$("btnQuick").onclick=function(){
+if(addTicket(sample(range(35),5),sample(range(12),2),$("addOn").checked,1,"机选")){
+var win={front:sample(range(35),5),back:sample(range(12),2)};
+runDraw(win,{front:shuffle(win.front),back:shuffle(win.back)},false);}};
+/* 历史回放 */
+$("replaySel").innerHTML=DRAWS.map(function(d){return "<option value='"+d.issue+"'>"+d.issue+"期 · "+d.date+" · "+d.front.map(pad).join(" ")+"+"+d.back.map(pad).join(" ")+"</option>";}).join("");
+function replay(issue){var d=DRAWS.filter(function(x){return x.issue===issue;})[0];if(!d)return;
+runDraw({front:d.front,back:d.back},{front:d.front,back:d.back},true,d.issue+"期（"+d.date+"）");}
+$("btnReplay").onclick=function(){replay($("replaySel").value);};
+renderWallet();renderTickets();
+</script>
+<script>
+"use strict";
+/* ===== 策略 ===== */
+function genByStrategy(key,draws,rng){
+ var st=statsOf(draws),wF={},wB={};
+ if(key==="hot"){range(35).forEach(function(n){wF[n]=st.ff[n]+1;});range(12).forEach(function(n){wB[n]=st.bf[n]+1;});
+  return{front:weightedSample(wF,5,rng),back:weightedSample(wB,2,rng)};}
+ if(key==="cold"){range(35).forEach(function(n){wF[n]=st.fo[n]+1;});range(12).forEach(function(n){wB[n]=st.bo[n]+1;});
+  return{front:weightedSample(wF,5,rng),back:weightedSample(wB,2,rng)};}
+ if(key==="avoid"){range(35).forEach(function(n){wF[n]=n>31?4:(n<=12?0.35:1);});
+  range(12).forEach(function(n){wB[n]=n>9?2.2:0.8;});
+  return{front:weightedSample(wF,5,rng),back:weightedSample(wB,2,rng)};}
+ if(key==="balanced"){
+  for(var t=0;t<600;t++){var f=sample(range(35),5,rng);
+   var odd=f.filter(function(n){return n%2;}).length;
+   var zones=[0,0,0];f.forEach(function(n){zones[n<=12?0:(n<=24?1:2)]++;});
+   var sum=f.reduce(function(a,b){return a+b;},0);
+   var consec=0;for(var i=1;i<5;i++)if(f[i]===f[i-1]+1)consec++;
+   if((odd===2||odd===3)&&zones[0]>=1&&zones[1]>=1&&zones[2]>=1&&sum>=75&&sum<=115&&consec<=1)
+    return{front:f,back:sample(range(12),2,rng)};}
+  return{front:sample(range(35),5,rng),back:sample(range(12),2,rng)};}
+ return{front:sample(range(35),5,rng),back:sample(range(12),2,rng)};}
+var STRATEGIES=[
+ {key:"hot",name:"1 · 热号追随",desc:"按近100期出现频率加权抽号，越常开出的号码越容易被选入。原理是顺着近期「势头」走，选出的号码看着眼熟。",limit:"局限：频率高只是过去的统计波动，下一期每个号码概率仍是5/35，不会因为热就更容易开。"},
+ {key:"cold",name:"2 · 冷号 / 遗漏回补",desc:"按当前遗漏期数加权，越久没开出的号码权重越高，赌它「该回来了」。",limit:"局限：这是典型的赌徒谬误——遗漏再久，下一期概率不变，号码之间没有补偿机制。"},
+ {key:"balanced",name:"3 · 均衡结构",desc:"只接受结构「典型」的组合：奇偶2:3或3:2、三区（1–12/13–24/25–35）都有号、和值75–115、连号至多一组。这类结构在历史上确实占大多数。",limit:"局限：典型结构占多数是因为这类组合数量本身多，单注概率与任何一注完全相同。"},
+ {key:"avoid",name:"4 · 避开热门组合",desc:"多选32–35等生日日期覆盖不到的号码、少选小号。很多人用生日选号（只到31），避开他们，万一中大奖更少人分。",limit:"局限：只降低分奖概率，完全不提高中奖概率；对固定奖（三等以下）没有任何好处。"},
+ {key:"random",name:"5 · 纯机选基准",desc:"完全均匀随机，作为对照组。所有策略的长期表现都应向它靠拢，回测和蒙特卡洛里拿它当标尺。",limit:"局限：没有故事、没有仪式感——但数学上它和任何策略等价。"}];
+$("stratGrid").innerHTML=STRATEGIES.map(function(s){
+ return "<div class='card strat'><h3>"+s.name+"</h3><p>"+s.desc+"</p><p class='limit'>"+s.limit+"</p>"+
+ "<div class='row' style='margin-top:auto'>"+[1,5,10].map(function(n){
+  return "<button data-strat='"+s.key+"' data-n='"+n+"'>生成"+n+"注</button>";}).join("")+"</div></div>";}).join("");
+Array.prototype.forEach.call(document.querySelectorAll("[data-strat]"),function(b){
+ b.onclick=function(){var s=STRATEGIES.filter(function(x){return x.key===b.dataset.strat;})[0];
+  var ok=0;for(var i=0;i<+b.dataset.n;i++){var t=genByStrategy(s.key,DRAWS);
+   if(addTicket(t.front,t.back,$("addOn").checked,1,s.name.split("·")[1].trim()))ok++;else break;}
+  if(ok)say("已用「"+s.name+"」生成 "+ok+" 注加入投注单（每注"+($("addOn").checked?3:2)+"币）。记住：策略不改变单注概率，图个结构和乐趣。");
+  document.getElementById("ticketList").scrollIntoView({behavior:"smooth",block:"center"});};});
+$("mcStrat").innerHTML=STRATEGIES.map(function(s){return "<option value='"+s.key+"'>"+s.name+"</option>";}).join("");
+
+/* 复式计算器 */
+$("compF").innerHTML=range(12).filter(function(n){return n>=5;}).map(function(n){return "<option"+(n===7?" selected":"")+">"+n+"</option>";}).join("");
+$("compB").innerHTML=range(6).filter(function(n){return n>=2;}).map(function(n){return "<option>"+n+"</option>";}).join("");
+function renderComp(){var f=+$("compF").value,b=+$("compB").value,notes=comb(f,5)*comb(b,2);
+ var amt=notes*($("compAdd").checked?3:2);
+ $("compOut").textContent=f+"+"+b+" 复式 = "+notes+" 注 · "+amt+" 元 · 一等奖覆盖概率 "+notes+"/21,425,712（约1/"+fmt(21425712/notes)+"）";}
+["compF","compB","compAdd"].forEach(function(id){$(id).onchange=renderComp;});
+$("compQuick").innerHTML=[[6,2],[7,2],[8,2],[5,3],[6,3],[7,3]].map(function(p){
+ return "<button class='ghost' data-comp='"+p[0]+","+p[1]+"'>"+p[0]+"+"+p[1]+"</button>";}).join("");
+Array.prototype.forEach.call(document.querySelectorAll("[data-comp]"),function(b){b.onclick=function(){
+ var p=b.dataset.comp.split(",");$("compF").value=p[0];$("compB").value=p[1];renderComp();};});
+renderComp();
+
+/* 回测：种子随机保证可复现 */
+function seeded(seed){var s=seed>>>0;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+$("btnBacktest").onclick=function(){
+ var rows=STRATEGIES.map(function(s,si){
+  var cost=0,prize=0,wins=0,best=0;
+  for(var i=0;i<50;i++){var train=DRAWS.slice(i+1,i+51),win=DRAWS[i],rng=seeded(20261217+si*100003+i*97);
+   for(var k=0;k<5;k++){var t=genByStrategy(s.key,train,rng);cost+=2;
+    var r=prizeOf({front:t.front,back:t.back,addOn:false,multi:1},win);
+    prize+=r.amount;if(r.level){wins++;if(!best||r.level<best)best=r.level;}}}
+  return{name:s.name,cost:cost,prize:prize,net:prize-cost,wins:wins,best:best};});
+ $("backtestOut").innerHTML="<div class='tablewrap'><table><thead><tr><th>策略</th><th>总投入</th><th>返奖</th><th>净额</th><th>返奖率</th><th>中奖注数/250</th><th>最高奖级</th></tr></thead><tbody>"+
+  rows.map(function(r){return "<tr><td>"+r.name+"</td><td>"+fmt(r.cost)+"元</td><td>"+fmt(r.prize)+"元</td><td style='color:"+(r.net>=0?"#8fe3a8":"#ff8b96")+"'>"+(r.net>=0?"+":"")+fmt(r.net)+"元</td><td>"+(r.prize/r.cost*100).toFixed(1)+"%</td><td>"+r.wins+"</td><td>"+(r.best?LEVEL_NAMES[r.best-1]:"无")+"</td></tr>";}).join("")+
+  "</tbody></table></div><p class='sub'>解读：50期×5注=250注样本很小，排名基本由运气决定，换个种子就会洗牌。长期看所有策略返奖率都会向同一水平靠拢——这正是「策略不改变概率」的实证。样本内没中一、二等奖是正常的：250注中一等奖的概率约0.0012%。</p>";};
+
+/* 蒙特卡洛 */
+$("btnMC").onclick=function(){
+ var key=$("mcStrat").value,name=STRATEGIES.filter(function(s){return s.key===key;})[0].name;
+ var cost=0,prize=0,levels=[0,0,0,0,0,0,0,0],maxPrize=0,profitPeriods=0,cum=[],run=0;
+ for(var i=0;i<1000;i++){var t=genByStrategy(key,DRAWS);
+  var win={front:sample(range(35),5),back:sample(range(12),2)};
+  var r=prizeOf({front:t.front,back:t.back,addOn:false,multi:1},win);
+  cost+=2;prize+=r.amount;levels[r.level]++;if(r.amount>maxPrize)maxPrize=r.amount;
+  if(r.amount>2)profitPeriods++;run+=r.amount-2;if(i%25===0||i===999)cum.push(run);}
+ var pts=cum.map(function(v,i){return (i/(cum.length-1)*560+10)+","+(95-Math.max(-1900,Math.min(1900,v))/1900*85);}).join(" ");
+ $("mcOut").innerHTML="<div class='stats'>"+
+  "<div class='stat'><b>"+fmt(cost)+"元</b><span>1000期总投入（每期1注）</span></div>"+
+  "<div class='stat'><b>"+fmt(prize)+"元</b><span>总返奖 · 返奖率 "+(prize/cost*100).toFixed(1)+"%</span></div>"+
+  "<div class='stat'><b>"+(prize-cost>=0?"+":"")+fmt(prize-cost)+"元</b><span>净额</span></div>"+
+  "<div class='stat'><b>"+fmt(maxPrize)+"元</b><span>单注最高返奖</span></div>"+
+  "<div class='stat'><b>"+profitPeriods+" 期</b><span>单期盈利（返奖&gt;2元）的期数 / 1000</span></div></div>"+
+  "<p class='sub' style='margin-top:12px'>「"+name+"」中奖分布：一等"+levels[1]+" · 二等"+levels[2]+" · 三等"+levels[3]+" · 四等"+levels[4]+" · 五等"+levels[5]+" · 六等"+levels[6]+" · 七等"+levels[7]+" · 未中"+levels[0]+"注。再点一次，结果会明显不同——波动本身就是答案。</p>"+
+  "<svg viewBox='0 0 580 200' style='width:100%;background:#0b173f;border-radius:12px' role='img' aria-label='累计净额曲线'><line x1='10' y1='95' x2='570' y2='95' stroke='#35509e' stroke-dasharray='5 5'/><polyline points='"+pts+"' fill='none' stroke='#ffd76a' stroke-width='2.5'/><text x='14' y='20' fill='#a9b8e8' font-size='12'>累计净额曲线（虚线=回本，纵轴截断于±1900元）</text></svg>";};
+
+/* ===== 数据分析 ===== */
+function renderAnalysis(period){
+ var draws=DRAWS.slice(0,period),st=statsOf(draws);
+ function chart(el,stats,max,color){
+  var mx=Math.max.apply(null,Object.values(stats));
+  $(el).innerHTML=range(max).map(function(n){
+   return "<div class='bar-row'><span>"+pad(n)+"</span><div class='bar-track'><div class='bar-fill' style='width:"+(stats[n]/mx*100)+"%;background:"+color+"'></div></div><span>"+stats[n]+"次</span></div>";}).join("");}
+ chart("chartFront",st.ff,35,"linear-gradient(90deg,#8f0016,#ff4655)");
+ chart("chartBack",st.bf,12,"linear-gradient(90deg,#073a86,#3d8bff)");
+ function top(stats,k,desc){return Object.keys(stats).map(Number).sort(function(a,b){return desc?stats[b]-stats[a]:stats[a]-stats[b];}).slice(0,k)
+  .map(function(n){return pad(n)+"("+stats[n]+")";}).join(" ");}
+ var sums=draws.map(function(d){return d.front.reduce(function(a,b){return a+b;},0);});
+ var oddTotal=0,consecDraws=0,repeatTotal=0,zones=[0,0,0];
+ draws.forEach(function(d,i){oddTotal+=d.front.filter(function(n){return n%2;}).length;
+  d.front.forEach(function(n){zones[n<=12?0:(n<=24?1:2)]++;});
+  var has=false;for(var j=1;j<5;j++)if(d.front[j]===d.front[j-1]+1)has=true;if(has)consecDraws++;
+  if(i+1<draws.length)repeatTotal+=d.front.filter(function(n){return draws[i+1].front.indexOf(n)>=0;}).length;});
+ var avgSum=sums.reduce(function(a,b){return a+b;},0)/period;
+ $("statGrid").innerHTML=
+  "<div class='stat'><b>"+top(st.ff,5,true)+"</b><span>前区热号Top5（出现次数）</span></div>"+
+  "<div class='stat'><b>"+top(st.ff,5,false)+"</b><span>前区冷号Top5</span></div>"+
+  "<div class='stat'><b>"+top(st.bf,3,true)+"</b><span>后区热号Top3</span></div>"+
+  "<div class='stat'><b>"+(oddTotal/(period*5)*100).toFixed(1)+"%</b><span>前区奇数占比（理论50%）</span></div>"+
+  "<div class='stat'><b>"+avgSum.toFixed(1)+"</b><span>前区和值均值（范围"+Math.min.apply(null,sums)+"–"+Math.max.apply(null,sums)+"，理论均值90）</span></div>"+
+  "<div class='stat'><b>"+zones.map(function(z){return Math.round(z/(period*5)*100)+"%";}).join(" / ")+"</b><span>三区分布 1–12 / 13–24 / 25–35</span></div>"+
+  "<div class='stat'><b>"+(consecDraws/period*100).toFixed(0)+"%</b><span>含连号的期数占比</span></div>"+
+  "<div class='stat'><b>"+(repeatTotal/(period-1)).toFixed(2)+"个</b><span>与上期前区重号平均个数（理论约0.71）</span></div>";
+ var omitF=range(35).sort(function(a,b){return ALL_STATS.fo[b]-ALL_STATS.fo[a];}).slice(0,8);
+ var omitB=range(12).sort(function(a,b){return ALL_STATS.bo[b]-ALL_STATS.bo[a];}).slice(0,4);
+ $("omitBox").innerHTML="前区："+omitF.map(function(n){return pad(n)+"遗漏"+ALL_STATS.fo[n]+"期";}).join(" · ")+
+  "<br>后区："+omitB.map(function(n){return pad(n)+"遗漏"+ALL_STATS.bo[n]+"期";}).join(" · ")+
+  "<br>遗漏久≠下一期更容易开，每个号码概率始终相同。";}
+Array.prototype.forEach.call(document.querySelectorAll(".periodBtn"),function(b){
+ b.onclick=function(){Array.prototype.forEach.call(document.querySelectorAll(".periodBtn"),function(x){x.className="periodBtn ghost";});
+  b.className="periodBtn gold";renderAnalysis(+b.dataset.period);};});
+renderAnalysis(100);
+
+/* ===== 奖级概率表 ===== */
+(function(){
+ var cond=["5+2","5+1","5+0 或 4+2","4+1","4+0 或 3+2","3+1 或 2+2","3+0 / 2+1 / 1+2 / 0+2"];
+ var counts=[0,0,0,0,0,0,0,0];
+ for(var f=0;f<=5;f++)for(var b=0;b<=2;b++){var lv=levelOf(f,b);
+  if(lv)counts[lv]+=comb(5,f)*comb(30,5-f)*comb(2,b)*comb(10,2-b);}
+ var total=comb(35,5)*comb(12,2);
+ $("prizeTable").innerHTML="<thead><tr><th>奖级</th><th>命中条件（前区+后区）</th><th>组合数</th><th>单注概率</th><th>单注奖金</th></tr></thead><tbody>"+
+  cond.map(function(c,i){return "<tr><td><b>"+LEVEL_NAMES[i]+"</b></td><td>"+c+"</td><td>"+fmt(counts[i+1])+"</td><td>约 1 / "+fmt(total/counts[i+1])+"</td><td>"+
+   (i<2?fmt(PRIZES[i])+"元（浮动，26144期参考）":fmt(PRIZES[i])+"元（固定）")+"</td></tr>";}).join("")+
+  "</tbody><tfoot><tr><td colspan='5' style='color:#a9b8e8'>全部组合 "+fmt(total)+" 种；任意奖级总中奖概率约 1 / "+fmt(total/counts.slice(1).reduce(function(a,b){return a+b;},0))+"。追加投注仅参与一、二等奖，追加奖金为基本奖金的80%。</td></tr></tfoot>";})();
+
+/* ===== 历史表 ===== */
+function renderHistory(q){
+ var list=DRAWS.filter(function(d){return !q||d.issue.indexOf(q)>=0;});
+ $("histCount").textContent="共 "+list.length+" 期";
+ $("histBody").innerHTML=list.map(function(d){
+  return "<tr><td><b>"+d.issue+"</b></td><td>"+d.date+"</td><td><div class='histballs'>"+ballsHTML(d.front,d.back)+"</div></td>"+
+  "<td>"+d.front.reduce(function(a,b){return a+b;},0)+"</td>"+
+  "<td><button class='ghost' data-replay='"+d.issue+"' style='min-height:38px'>▶ 回放</button></td></tr>";}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-replay]"),function(b){
+  b.onclick=function(){$("replaySel").value=b.dataset.replay;replay(b.dataset.replay);};});}
+$("histSearch").oninput=function(){renderHistory(this.value.trim());};
+renderHistory("");
+</script>
+</body>
+</html>
